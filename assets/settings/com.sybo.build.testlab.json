@@ -1,0 +1,58 @@
+{
+  "MainScene": "Assets/Scenes/Automation/Testlab/TestlabRunner.unity",
+  "DefaultEditorScenarioIndex": 1,
+  "Scenarios": [
+    {
+      "Label": "player_experience",
+      "Name": "BootstrapAndClose"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "BootstrapContinuationAndClose"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "RunOnce5Sec"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "RunOnce30Sec"
+    },
+    {
+      "Label": "performance",
+      "Name": "RunOnce5Min"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "TryAllCharacters"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "TryAllBoards"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "TravelToCity"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "WatchAds"
+    },
+    {
+      "Label": "performance",
+      "Name": "RunOnce5MinNoRendering"
+    },
+    {
+      "Label": "player_experience",
+      "Name": "CrossPromoVideo"
+    },
+    {
+      "Label": "performance",
+      "Name": "BenchmarkChunks"
+    },
+    {
+      "Label": "performance",
+      "Name": "InitializeAds"
+    }
+  ]
+}

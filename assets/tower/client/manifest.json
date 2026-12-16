@@ -1,0 +1,18 @@
+{
+  "game": "subway",
+  "secret": "mmjn6wipcjeshozshfne",
+  "version": "3.9.0",
+  "platform": "android",
+  "lifecycle": "development",
+  "gamedata": "7c652e571059a717e90a4e1c26a55b8e4ede8f52",
+  "addressables": null,
+  "services": {
+    "subway-dev": "https://subway.dev.sybo.net",
+    "subway-prod": "https://subway.prod.sybo.net",
+    "subway-staging": "https://subway.stage.sybo.net"
+  },
+  "metadata": {
+    "analytics_sample": "100",
+    "support_url": "http://subwaysurfers.zendesk.com/hc"
+  }
+}
