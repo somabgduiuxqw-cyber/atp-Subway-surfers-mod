@@ -1,6 +1,8 @@
 name: Download and Unpack Subway Surfers 1.99.0 (Venice)
 
 on:
+  push:
+    
   workflow_dispatch:
 
 jobs:
