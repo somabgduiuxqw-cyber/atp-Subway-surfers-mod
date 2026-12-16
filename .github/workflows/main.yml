@@ -2,7 +2,7 @@ name: Download and Unpack Subway Surfers 1.99.0 (Venice)
 
 on:
   push:
-    
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
@@ -13,26 +13,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java (Required for apktool)
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Install apktool
+      - name: Install apktool and unzip
         run: |
-          wget -q https://githubusercontent.com -O /usr/local/bin/apktool
-          wget -q https://bitbucket.org -O /usr/local/bin/apktool.jar
-          chmod +x /usr/local/bin/apktool
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip curl file
 
-      - name: Download Subway Surfers 1.99.0 (Venice) from Archive.org
+      - name: Download Subway Surfers 1.99.0 (Venice)
         run: |
-          curl -L "https://archive.org" -o venice.zip
-          unzip venice.zip -d extracted_zip
+          curl -fL --retry 3 \
+            "https://archive.org" \
+            -o venice.zip
+          unzip -q venice.zip -d extracted_zip
           find extracted_zip -name "*.apk" -exec mv {} base.apk \;
           file base.apk
 
-      - name: Unpack APK (assets, res, smali, lib, etc.)
+      - name: Unpack APK (assets, res, lib, smali, etc.)
         run: |
           apktool d base.apk -o unpacked_venice -f
           ls -la unpacked_venice
