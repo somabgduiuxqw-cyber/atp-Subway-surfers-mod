@@ -1,4 +1,4 @@
-name: Download and Unpack Subway Surfers 1.99.0 (Venice)
+name: Download and Unpack Underwater Map APK
 
 on:
   push:
@@ -13,27 +13,40 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install apktool and unzip
+      - name: Install apktool and curl
         run: |
           sudo apt-get update
-          sudo apt-get install -y apktool unzip curl file
+          sudo apt-get install -y apktool curl file python3
 
-      - name: Download Subway Surfers 1.99.0 (Venice)
+      - name: Resolve MediaFire Direct Link & Download APK
         run: |
-          curl -fL --retry 3 \
-            "https://archive.org" \
-            -o venice.zip
-          unzip -q venice.zip -d extracted_zip
-          find extracted_zip -name "*.apk" -exec mv {} base.apk \;
+          PAGE_URL="https://www.mediafire.com/file/4a7zienmla3pn6a/Underwater_Map.apk/file"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+          # Fetch the landing page and extract the direct download link
+          DIRECT_URL=$(curl -sL -A "$UA" "$PAGE_URL" | python3 -c '
+          import sys, re
+          html = sys.stdin.read()
+          match = re.search(r"href=\"(https://download[0-9]+\.mediafire\.com/[^\"]+)\"", html)
+          print(match.group(1) if match else "")
+          ')
+
+          if [ -z "$DIRECT_URL" ]; then
+            echo "Failed to extract direct MediaFire URL (page may have a captcha)."
+            exit 1
+          fi
+
+          echo "Downloading from: $DIRECT_URL"
+          curl -fL --retry 3 -A "$UA" "$DIRECT_URL" -o base.apk
           file base.apk
 
-      - name: Unpack APK (assets, res, lib, smali, etc.)
+      - name: Unpack APK (assets, res, smali, lib, etc.)
         run: |
-          apktool d base.apk -o unpacked_venice -f
-          ls -la unpacked_venice
+          apktool d base.apk -o unpacked_apk -f
+          ls -la unpacked_apk
 
       - name: Upload unpacked files as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: subway-surfers-1.99.0-unpacked
-          path: unpacked_venice/
+          name: underwater-map-unpacked
+          path: unpacked_apk/
